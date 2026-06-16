@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BigQuery Release Notes Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Main Style CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="brand-section">
+                <div class="logo-icon">⚡</div>
+                <div class="brand-title">
+                    <h1>BigQuery Release Notes</h1>
+                    <p>Track updates, features, improvements, and tweet about them instantly</p>
+                </div>
+            </div>
+            <button id="refresh-btn" class="btn-primary" aria-label="Refresh release notes">
+                <span class="spinner" id="btn-spinner" aria-hidden="true"></span>
+                <span>Refresh Feed</span>
+            </button>
+        </header>
+
+        <!-- Error Banner -->
+        <div id="error-banner" class="error-banner" style="display: none;">
+            <div>
+                <strong>Error: </strong>
+                <span id="error-message">Unable to load release notes.</span>
+            </div>
+            <button id="close-error" class="btn-close" style="font-size: 1.1rem; line-height: 1;" aria-label="Close error message">&times;</button>
+        </div>
+
+        <!-- Filter and Search Controls Bar -->
+        <div class="controls-bar">
+            <div class="search-wrapper">
+                <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="search-input" class="search-input" placeholder="Search by update contents, date, or category..." disabled>
+            </div>
+            <div>
+                <select id="category-filter" class="filter-select" aria-label="Filter by category" disabled>
+                    <option value="all">All Categories</option>
+                    <option value="feature">Features</option>
+                    <option value="issue">Issues</option>
+                    <option value="change">Changes</option>
+                    <option value="breaking">Breaking Changes</option>
+                    <option value="announcement">Announcements</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Release Notes Cards Grid -->
+        <div id="updates-grid" class="updates-grid">
+            <!-- Loader placeholders will be generated here by Javascript, then replaced by updates -->
+        </div>
+    </div>
+
+    <!-- Twitter Tweet Modal -->
+    <div id="tweet-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-headline">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modal-headline">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="color: #1da1f2;">
+                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+                    </svg>
+                    <span>Share on X (Twitter)</span>
+                </h2>
+                <button id="close-modal" class="btn-close" aria-label="Close modal">&times;</button>
+            </div>
+            
+            <div class="tweet-box-container">
+                <textarea id="tweet-textarea" class="tweet-textarea" placeholder="Compose your tweet..." maxlength="350"></textarea>
+                <div class="tweet-footer">
+                    <span id="char-count" class="char-counter">0 / 280</span>
+                </div>
+            </div>
+            
+            <div class="tweet-modal-actions">
+                <button id="cancel-modal" class="btn-secondary">Cancel</button>
+                <button id="post-tweet-btn" class="btn-primary">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+                    </svg>
+                    <span>Post to X</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main JavaScript -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
